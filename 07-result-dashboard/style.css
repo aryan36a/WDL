@@ -1,0 +1,40 @@
+/* General page styling */
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+  color: #1f2937;
+}
+
+/* Container for page content */
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+/* Heading styles */
+h1, h2 {
+  color: #234e70;
+  text-align: center;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 1px solid #d8e1ea;
+}
+
+/* Table headers and cells */
+th, td {
+  border: 1px solid #d8e1ea;
+  padding: 12px;
+  text-align: center;
+}
+
+/* Header row background */
+th {
+  background: #edf4fb;
+}

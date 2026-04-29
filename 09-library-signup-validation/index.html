@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Signup Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      padding: 18px;
+      margin: 0;
+      color: #1f2937;
+    }
+    .box {
+      max-width: 560px;
+      margin: 0 auto;
+      background: white;
+      padding: 22px;
+      border: 1px solid #dbe3ea;
+    }
+    h1 {
+      color: #234e70;
+      margin-top: 0;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      padding: 9px;
+      margin-top: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    button {
+      margin-top: 14px;
+      padding: 10px 16px;
+      border: 1px solid #334155;
+      background: #e2e8f0;
+      cursor: pointer;
+    }
+    #msg {
+      margin-top: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Library Signup Form</h1>
+    <form id="signupForm" novalidate>
+      <label for="name">Name</label>
+      <input type="text" id="name">
+      <label for="email">Email</label>
+      <input type="text" id="email">
+      <label for="mobile">Mobile No</label>
+      <input type="text" id="mobile">
+      <button type="submit">Submit</button>
+      <div id="msg"></div>
+    </form>
+  </div>
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+      const msg = document.getElementById('msg');
+      
+      if (!name || !email || !mobile) {
+        msg.style.color = 'crimson';
+        msg.textContent = 'Please fill all fields.';
+      } else if (!email.includes('@') || !email.includes('.')) {
+        msg.style.color = 'crimson';
+        msg.textContent = 'Enter a valid email.';
+      } else if (mobile.length !== 10) {
+        msg.style.color = 'crimson';
+        msg.textContent = 'Mobile number must be 10 digits.';
+      } else {
+        msg.style.color = 'green';
+        msg.textContent = 'Signup successful!';
+      }
+    });
+  </script>
+</body>
+</html>

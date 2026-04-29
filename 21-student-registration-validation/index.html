@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 18px;
+      color: #1f2937;
+    }
+    .box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 22px;
+      border: 1px solid #dbe3ea;
+    }
+    h1 {
+      text-align: center;
+      color: #234e70;
+      margin-top: 0;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      padding: 9px;
+      margin-top: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    button {
+      margin-top: 16px;
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #334155;
+      background: #e2e8f0;
+      cursor: pointer;
+    }
+    #message {
+      margin-top: 14px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Student Registration</h1>
+    <form id="regForm" novalidate>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password">
+      <label for="confirm">Confirm Password</label>
+      <input type="password" id="confirm" name="confirm">
+      <label for="phone">Phone Number</label>
+      <input type="text" id="phone" name="phone">
+      <button type="submit">Register</button>
+      <div id="message"></div>
+    </form>
+  </div>
+  <script>
+    const form = document.getElementById('regForm');
+    const messageBox = document.getElementById('message');
+    
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm').value;
+      const phone = document.getElementById('phone').value.trim();
+      
+      if (!name || !email || !password || !confirm || !phone) {
+        messageBox.style.color = 'crimson';
+        messageBox.textContent = 'Please fill all fields!';
+      } else if (!email.includes('@') || !email.includes('.')) {
+        messageBox.style.color = 'crimson';
+        messageBox.textContent = 'Invalid email!';
+      } else if (password !== confirm) {
+        messageBox.style.color = 'crimson';
+        messageBox.textContent = 'Passwords do not match!';
+      } else if (phone.length !== 10) {
+        messageBox.style.color = 'crimson';
+        messageBox.textContent = 'Phone must be 10 digits!';
+      } else {
+        messageBox.style.color = 'green';
+        messageBox.textContent = 'Registration successful!';
+      }
+    });
+  </script>
+</body>
+</html>

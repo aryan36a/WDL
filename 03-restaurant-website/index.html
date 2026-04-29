@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Website</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fffdf8;
+      color: #33261d;
+    }
+    header {
+      background: #8b3f1f;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+      background: white;
+      border: 1px solid #eadfd4;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      object-fit: cover;
+    }
+    .hero-text {
+      padding: 22px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .item {
+      background: white;
+      border: 1px solid #e5ddd4;
+      padding: 12px;
+    }
+    .item img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+    }
+    .item h3 {
+      margin: 10px 0 6px;
+    }
+    .item p {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .price {
+      color: #92400e;
+      font-weight: bold;
+    }
+    .section-title {
+      margin: 24px 0 12px;
+      color: #8b3f1f;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      background: #fff6ef;
+      margin-top: 24px;
+    }
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Spice Corner Restaurant</h1>
+    <p>Simple restaurant page for menu design, image alignment, and grid layout practice.</p>
+  </header>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h2>Fresh food, simple taste</h2>
+        <p>Welcome to our small restaurant website. This page shows a clean layout with food items, drinks, prices, and images using CSS Grid.</p>
+        <p><b>Opening Hours:</b> 10:00 AM - 10:00 PM</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="Restaurant food">
+    </section>
+    <h2 class="section-title">Food Menu</h2>
+    <section class="menu-grid">
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Burger">
+        <h3>Veg Burger</h3>
+        <p>Juicy burger with fries.</p>
+        <p class="price">Rs. 120</p>
+      </div>
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=700&q=80" alt="Pizza">
+        <h3>Cheese Pizza</h3>
+        <p>Thin crust pizza with toppings.</p>
+        <p class="price">Rs. 250</p>
+      </div>
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Pasta">
+        <h3>Pasta</h3>
+        <p>Italian style creamy pasta.</p>
+        <p class="price">Rs. 180</p>
+      </div>
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80" alt="Drink">
+        <h3>Cold Coffee</h3>
+        <p>Chilled coffee drink.</p>
+        <p class="price">Rs. 90</p>
+      </div>
+    </section>
+  </div>
+  <footer>Made for college practicals.</footer>
+</body>
+</html>

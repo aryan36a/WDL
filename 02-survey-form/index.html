@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survey Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 18px;
+      color: #1f2937;
+    }
+    .form-box {
+      max-width: 650px;
+      margin: 0 auto;
+      background: white;
+      padding: 22px;
+      border: 1px solid #dbe3ea;
+    }
+    h1 {
+      text-align: center;
+      color: #234e70;
+      margin-top: 0;
+    }
+    p {
+      color: #6b7280;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 9px;
+      margin-top: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .opt {
+      margin-top: 8px;
+    }
+    button {
+      margin-top: 14px;
+      padding: 10px 16px;
+      border: 1px solid #334155;
+      background: #e2e8f0;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h1>Student Survey Form</h1>
+    <p>This form uses text fields, checkboxes, and radio buttons.</p>
+    <form>
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" placeholder="Enter your name">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email">
+      <label for="feedback">Feedback</label>
+      <textarea id="feedback" rows="4" placeholder="Write your opinion"></textarea>
+      <label>Topics you like</label>
+      <div class="opt"><input type="checkbox" id="html"><label for="html">HTML</label></div>
+      <div class="opt"><input type="checkbox" id="css"><label for="css">CSS</label></div>
+      <div class="opt"><input type="checkbox" id="js"><label for="js">JavaScript</label></div>
+      <label>Would you recommend this course?</label>
+      <div class="opt"><input type="radio" name="rec" id="yes"><label for="yes">Yes</label></div>
+      <div class="opt"><input type="radio" name="rec" id="no"><label for="no">No</label></div>
+      <button type="submit">Submit Survey</button>
+    </form>
+  </div>
+</body>
+</html>

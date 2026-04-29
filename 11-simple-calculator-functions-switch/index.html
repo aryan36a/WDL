@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      padding: 18px;
+      margin: 0;
+      color: #1f2937;
+    }
+    .box {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 22px;
+      border: 1px solid #dbe3ea;
+    }
+    h1 {
+      color: #234e70;
+      margin-top: 0;
+    }
+    input,
+    select {
+      width: 100%;
+      padding: 9px;
+      margin-top: 8px;
+      border: 1px solid #cbd5e1;
+    }
+    button {
+      margin-top: 12px;
+      padding: 10px 16px;
+      border: 1px solid #334155;
+      background: #e2e8f0;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 12px;
+      font-weight: bold;
+      padding: 10px;
+      background: #fbfcfe;
+      border: 1px solid #dbe3ea;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Simple Calculator</h1>
+    <input type="number" id="num1" placeholder="Enter first number">
+    <input type="number" id="num2" placeholder="Enter second number">
+    <select id="op">
+      <option value="add">Add</option>
+      <option value="sub">Subtract</option>
+      <option value="mul">Multiply</option>
+      <option value="div">Divide</option>
+    </select>
+    <button onclick="calculate()">Calculate</button>
+    <div id="result"></div>
+  </div>
+  <script>
+    function calculate() {
+      const num1 = parseFloat(document.getElementById('num1').value);
+      const num2 = parseFloat(document.getElementById('num2').value);
+      const op = document.getElementById('op').value;
+      let answer = 0;
+      
+      if (op === 'add') {
+        answer = num1 + num2;
+      } else if (op === 'sub') {
+        answer = num1 - num2;
+      } else if (op === 'mul') {
+        answer = num1 * num2;
+      } else if (op === 'div') {
+        if (num2 !== 0) {
+          answer = num1 / num2;
+        } else {
+          answer = 'Cannot divide by zero';
+        }
+      }
+      
+      document.getElementById('result').textContent = 'Result: ' + answer;
+    }
+  </script>
+</body>
+</html>

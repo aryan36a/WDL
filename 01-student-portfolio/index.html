@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 18px;
+      color: #1f2937;
+    }
+    .box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: white;
+      padding: 22px;
+      border: 1px solid #dbe3ea;
+    }
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      margin-top: 0;
+    }
+    p {
+      line-height: 1.5;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 9px;
+      margin-top: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .row { margin-top: 8px; }
+    .tagline {
+      background: #f1f5f9;
+      padding: 10px;
+      margin-bottom: 16px;
+      border-left: 3px solid #64748b;
+    }
+    button {
+      margin-top: 16px;
+      padding: 10px 16px;
+      border: 1px solid #334155;
+      background: #e2e8f0;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Student Portfolio Page</h1>
+    <div class="tagline"><b>Simple portfolio form</b> using text formatting tags, text fields, checkboxes, and radio buttons.</div>
+    <p><b>Name:</b> <u>Rahul Kumar</u></p>
+    <p><b>Course:</b> <i>B.Sc. Computer Science</i></p>
+    <p><b>Hobbies:</b> Reading, Cricket, Music</p>
+    <form>
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+      <label for="course">Course</label>
+      <input type="text" id="course" placeholder="Enter your course">
+      <label>Hobbies</label>
+      <div class="row">
+        <input type="checkbox" id="read">
+        <label for="read">Reading</label>
+      </div>
+      <div class="row">
+        <input type="checkbox" id="sports">
+        <label for="sports">Sports</label>
+      </div>
+      <div class="row">
+        <input type="checkbox" id="music">
+        <label for="music">Music</label>
+      </div>
+      <label>Year</label>
+      <div class="row">
+        <input type="radio" name="year" id="fy">
+        <label for="fy">First Year</label>
+      </div>
+      <div class="row">
+        <input type="radio" name="year" id="sy">
+        <label for="sy">Second Year</label>
+      </div>
+      <div class="row">
+        <input type="radio" name="year" id="ty">
+        <label for="ty">Third Year</label>
+      </div>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</body>
+</html>

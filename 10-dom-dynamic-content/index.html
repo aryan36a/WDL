@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Dynamic Content</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      padding: 18px;
+      margin: 0;
+      color: #1f2937;
+    }
+    .box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 22px;
+      border: 1px solid #dbe3ea;
+    }
+    h1 {
+      color: #234e70;
+      margin-top: 0;
+    }
+    button {
+      margin-right: 8px;
+      padding: 10px 14px;
+      border: 1px solid #334155;
+      background: #e2e8f0;
+      cursor: pointer;
+    }
+    #output {
+      margin-top: 14px;
+      padding: 12px;
+      background: #fbfcfe;
+      border: 1px solid #dbe3ea;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Dynamic Content with DOM</h1>
+    <button onclick="showMessage()">Show Message</button>
+    <button onclick="changeColor()">Change Color</button>
+    <div id="output">Click a button to display content here.</div>
+  </div>
+  <script>
+    function showMessage() {
+      const output = document.getElementById('output');
+      output.innerHTML = '<b>Hello Student!</b> This content was added using DOM.';
+    }
+    
+    function changeColor() {
+      const output = document.getElementById('output');
+      output.style.background = '#bbf7d0';
+      output.textContent = 'The background color changed using JavaScript.';
+    }
+  </script>
+</body>
+</html>

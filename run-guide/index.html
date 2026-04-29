@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Run Files on Ubuntu</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #eef2f6;
+      color: #1f2937;
+    }
+    header {
+      padding: 32px 18px;
+      text-align: center;
+      background: #1f2937;
+      color: white;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+    }
+    header p {
+      margin: 0;
+      color: #d1d5db;
+    }
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+    .wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card, .quick {
+      background: white;
+      border: 1px solid #dbe3ea;
+      padding: 16px;
+    }
+    h1, h2 { margin-top: 0; }
+    .badge {
+      display: inline-block;
+      background: #eef2f7;
+      color: #374151;
+      padding: 4px 8px;
+      border: 1px solid #d1d5db;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    pre {
+      background: #f8fafc;
+      color: #111827;
+      padding: 12px;
+      border: 1px solid #dbe3ea;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 10px 0 0;
+    }
+    code { font-family: Consolas, monospace; }
+    .note { color: #6b7280; }
+    a { color: #234e70; }
+    .quick { margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>How to Run JS, Bootstrap, and PHP Files on Ubuntu</h1>
+    <p class="note">A simple practical guide for college work.</p>
+  </header>
+  <main>
+    <div class="wrap">
+      <section class="card">
+        <div class="badge">JavaScript</div>
+        <h2>Run a JS file</h2>
+        <p class="note">Open the HTML file in the browser, or use Node.js for console programs.</p>
+        <pre><code>sudo apt update
+sudo apt install nodejs npm
+node app.js</code></pre>
+      </section>
+      <section class="card">
+        <div class="badge">Bootstrap</div>
+        <h2>Run a Bootstrap page</h2>
+        <p class="note">No install is needed if you use CDN links. Just open the HTML file in a browser.</p>
+        <pre><code>xdg-open index.html</code></pre>
+      </section>
+      <section class="card">
+        <div class="badge">PHP</div>
+        <h2>Run a PHP file</h2>
+        <p class="note">Install PHP and start a local server from the folder containing the file.</p>
+        <pre><code>sudo apt update
+sudo apt install php
+php -S localhost:8000</code></pre>
+        <p class="note">Then open <a href="http://localhost:8000">http://localhost:8000</a> in the browser.</p>
+      </section>
+      <section class="card">
+        <div class="badge">PHP + Apache</div>
+        <h2>Run PHP with XAMPP (Ubuntu)</h2>
+        <p class="note">Install XAMPP and use Apache server to run PHP files.</p>
+        <pre><code>sudo apt update
+sudo apt install apache2 libapache2-mod-php
+sudo service apache2 start
+cp your_file.php /var/www/html/</code></pre>
+        <p class="note">Then open <a href="http://localhost/your_file.php">http://localhost/your_file.php</a></p>
+      </section>
+      <section class="card">
+        <div class="badge">PHP + Apache</div>
+        <h2>Run PHP with XAMPP (Windows)</h2>
+        <p class="note">Install XAMPP on Windows and place PHP files in the htdocs folder.</p>
+        <pre><code>1. Download XAMPP from xampp.apache.friends.org
+2. Install XAMPP
+3. Copy your_file.php to: 
+   C:\xampp\htdocs\
+4. Start Apache from XAMPP Control Panel
+5. Open http://localhost/your_file.php</code></pre>
+      </section>
+    </div>
+    <div class="quick">
+      <h2>Quick Tips</h2>
+      <p class="note">For HTML, just open the file. For JS projects with forms or DOM, keep the <code>.html</code> and <code>.js</code> files in the same folder. For PHP, use a local server (either <code>php -S localhost:8000</code>, Apache on Ubuntu, or XAMPP on Windows) because PHP does not run directly in the browser.</p>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Marks Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 18px;
+      color: #1f2937;
+    }
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      background: white;
+      padding: 22px;
+      border: 1px solid #dbe3ea;
+    }
+    h1 {
+      text-align: center;
+      color: #234e70;
+      margin-top: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      padding: 9px;
+      margin-top: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 10px;
+      border: 1px solid #334155;
+      background: #e2e8f0;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #cbd5e1;
+    }
+    .result {
+      margin-top: 14px;
+      background: #fbfcfe;
+      padding: 12px;
+      border: 1px solid #dbe3ea;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Student Marks Calculator</h1>
+    <div class="grid">
+      <div><label>Name</label><input type="text" id="name"></div>
+      <div><label>Subject 1</label><input type="number" id="s1"></div>
+      <div><label>Subject 2</label><input type="number" id="s2"></div>
+      <div><label>Subject 3</label><input type="number" id="s3"></div>
+      <div><label>Subject 4</label><input type="number" id="s4"></div>
+      <div><label>Subject 5</label><input type="number" id="s5"></div>
+    </div>
+    <button onclick="calculateMarks()">Calculate</button>
+    <div id="result" class="result"></div>
+  </div>
+  <script>
+    function calculateMarks() {
+      const name = document.getElementById('name').value.trim();
+      const m1 = Number(document.getElementById('s1').value || 0);
+      const m2 = Number(document.getElementById('s2').value || 0);
+      const m3 = Number(document.getElementById('s3').value || 0);
+      const m4 = Number(document.getElementById('s4').value || 0);
+      const m5 = Number(document.getElementById('s5').value || 0);
+      
+      const total = m1 + m2 + m3 + m4 + m5;
+      const percent = total / 5;
+      
+      let grade = 'Fail';
+      if (percent >= 75) {
+        grade = 'A';
+      } else if (percent >= 60) {
+        grade = 'B';
+      } else if (percent >= 50) {
+        grade = 'C';
+      }
+      
+      const result = document.getElementById('result');
+      result.innerHTML = '<p><b>Name:</b> ' + name + '</p><p><b>Total:</b> ' + total + '</p><p><b>Percentage:</b> ' + percent.toFixed(2) + '%</p><p><b>Grade:</b> ' + grade + '</p>';
+    }
+  </script>
+</body>
+</html>
